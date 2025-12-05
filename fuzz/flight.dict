@@ -1,0 +1,57 @@
+# Flight protocol dictionary for libFuzzer
+
+# Reference markers
+"$"
+"$0"
+"$1"
+"$2"
+"$@"
+"$F"
+"$L"
+"$B"
+"$B0"
+"$B1"
+"$T"
+"$TA"
+"$TB"
+"$TC"
+"$TD"
+"$M"
+"$W"
+"$Q"
+"$O"
+
+# Special values
+"$undefined"
+"$Infinity"
+"$-Infinity"
+"$NaN"
+"$n"
+"$D"
+"$S"
+
+# Path separator
+":"
+"::"
+":::"
+
+# Prototype pollution
+"__proto__"
+"constructor"
+"prototype"
+
+# JSON
+"{}"
+"[]"
+"null"
+"true"
+"false"
+
+# Property names
+"a"
+"b"
+"c"
+"length"
+"toString"
+"valueOf"
+

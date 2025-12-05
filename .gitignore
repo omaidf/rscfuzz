@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Crash artifacts (keep crashes/.gitkeep)
+crashes/crash-*
+crashes/timeout-*
+crashes/oom-*
+
+# Corpus (generated, keep folder)
+corpus/flight_reply/*.bin
+
+# Coverage
+.nyc_output/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local

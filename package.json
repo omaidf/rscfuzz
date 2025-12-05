@@ -1,0 +1,35 @@
+{
+  "name": "rsc-flight-fuzzer",
+  "version": "1.0.0",
+  "description": "Coverage-guided fuzzer for React Server Components Flight protocol",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "rsc",
+    "flight",
+    "fuzzing",
+    "security",
+    "jazzer"
+  ],
+  "scripts": {
+    "generate:seeds": "node scripts/generateSeeds.js",
+    "fuzz": "NODE_OPTIONS='--conditions react-server' jazzer fuzz/FuzzFlightProtocol corpus/protocol -- -dict=fuzz/flight.dict -max_len=2048 -artifact_prefix=./crashes/",
+    "fuzz:stream": "NODE_OPTIONS='--conditions react-server' jazzer fuzz/FuzzFlightStream corpus/stream -- -dict=fuzz/flight.dict -max_len=2048 -artifact_prefix=./crashes/",
+    "fuzz:traversal": "NODE_OPTIONS='--conditions react-server' jazzer fuzz/FuzzColonTraversal corpus/traversal -- -dict=fuzz/flight.dict -max_len=1024 -artifact_prefix=./crashes/",
+    "fuzz:client": "NODE_OPTIONS='--conditions react-server' jazzer fuzz/FuzzClientStream corpus/stream -- -dict=fuzz/flight.dict -max_len=2048 -artifact_prefix=./crashes/",
+    "crash:triage": "node --conditions react-server scripts/triageCrashes.js",
+    "crash:replay": "node --conditions react-server scripts/replayCrash.js",
+    "coverage": "node --conditions react-server scripts/coverage.js"
+  },
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-server-dom-webpack": "19.0.0"
+  },
+  "devDependencies": {
+    "@jazzer.js/core": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
